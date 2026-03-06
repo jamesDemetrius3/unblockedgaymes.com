@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JS Games Site</title>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+
+// Create CSS with JavaScript
+const style = document.createElement("style");
+style.innerHTML = `
+body{
+margin:0;
+font-family:Arial;
+background:#0f0f0f;
+color:white;
+}
+
+header{
+background:#1c1c1c;
+padding:15px;
+text-align:center;
+font-size:24px;
+}
+
+.container{
+display:flex;
+height:90vh;
+}
+
+.sidebar{
+width:200px;
+background:#151515;
+padding:10px;
+}
+
+.gameButton{
+display:block;
+margin:10px 0;
+padding:10px;
+background:#00c8ff;
+border:none;
+cursor:pointer;
+width:100%;
+font-weight:bold;
+}
+
+.gameButton:hover{
+background:#00a6d6;
+}
+
+.gameArea{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+`;
+document.head.appendChild(style);
+
+
+// Build layout with JavaScript
+const app = document.getElementById("app");
+
+app.innerHTML = `
+<header>Unblocked JS Games</header>
+
+<div class="container">
+<div class="sidebar" id="menu"></div>
+<div class="gameArea" id="gameArea">
+<h2>Select a Game</h2>
+</div>
+</div>
+`;
+
+
+// Game functions
+function clickerGame(){
+let score = 0;
+
+const area = document.getElementById("gameArea");
+area.innerHTML = `
+<h2>Clicker Game</h2>
+<p id="score">Score: 0</p>
+<button id="clickBtn">CLICK</button>
+`;
+
+document.getElementById("clickBtn").onclick = () =>{
+score++;
+document.getElementById("score").innerText = "Score: " + score;
+};
+}
+
+function colorGame(){
+const area = document.getElementById("gameArea");
+
+area.innerHTML = `
+<h2>Color Changer</h2>
+<button id="colorBtn">Change Color</button>
+`;
+
+document.getElementById("colorBtn").onclick = ()=>{
+document.body.style.background =
+`hsl(${Math.random()*360},70%,50%)`;
+};
+}
+
+
+// Menu
+const games = [
+{name:"Clicker Game", play:clickerGame},
+{name:"Color Game", play:colorGame}
+];
+
+const menu = document.getElementById("menu");
+
+games.forEach(game=>{
+const btn = document.createElement("button");
+btn.className = "gameButton";
+btn.innerText = game.name;
+btn.onclick = game.play;
+menu.appendChild(btn);
+});
+
+</script>
+
+</body>
+</html>
